@@ -1,0 +1,15 @@
+const express = require("express");
+
+const router = express.Router();
+
+// GET - Fetch cart items for a user
+router.get("/:userId", (req, res) => {
+    res.send(`Fetching cart for user with ID: ${req.params.userId}`);
+});
+
+// POST - Add product to user's cart
+router.post("/:userId", (req, res) => {
+    res.send(`Adding product to cart for user with ID: ${req.params.userId}`);
+});
+
+module.exports = router;
