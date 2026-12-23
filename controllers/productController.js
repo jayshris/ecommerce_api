@@ -1,14 +1,30 @@
-// Fetch all products
-exports.getAllProducts = (req, res) => {
-    res.send("Fetching all products");
+const productService = require("../services/productService");
+
+// Get all products
+const getAllProducts = (req, res) => {
+    const result = productService.getAllProducts();
+
+    res.send(result);
 };
 
-// Fetch product by ID
-exports.getProductById = (req, res) => {
-    res.send(`Fetching product with ID: ${req.params.id}`);
+// Get product by ID
+const getProductById = (req, res) => {
+    const id = req.params.id;
+
+    const result = productService.getProductById(id);
+
+    res.send(result);
 };
 
-// Add a new product
-exports.addProduct = (req, res) => {
-    res.send("Adding a new product");
+// Add new product
+const addProduct = (req, res) => {
+    const result = productService.addProduct(req.body);
+
+    res.send(result);
+};
+
+module.exports = {
+    getAllProducts,
+    getProductById,
+    addProduct
 };
