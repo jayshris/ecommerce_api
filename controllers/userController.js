@@ -1,3 +1,5 @@
+const { sendErrorResponse } = require('../utils/response');
+
 // Fetch all products
 exports.getAllUsers = (req, res) => {
     res.send("Fetching all users");
@@ -5,7 +7,13 @@ exports.getAllUsers = (req, res) => {
 
 // Fetch product by ID
 exports.getUserById = (req, res) => {
-    res.send(`Fetching user with ID: ${req.params.id}`);
+    const user = req.params.id;
+
+    if(user < 1) { 
+        return sendErrorResponse(res,{message: "User ID is required", statusCode: 400});
+    }
+
+    res.send(`Fetching user with ID: ${user}`);
 };
 
 // Add a new product
